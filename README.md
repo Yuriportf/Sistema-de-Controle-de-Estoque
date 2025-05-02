@@ -37,7 +37,6 @@ Aqui estão os principais aspectos do layout:
 
 - **Cor de fundo**: Utilização de um gradiente de tons escuros, criando uma aparência moderna e agradável.
 - **Animações de Transição**: Elementos da interface, como cabeçalhos e caixas de mensagens, possuem animações suaves para uma navegação mais fluida.
-- **Responsividade**: O layout é totalmente responsivo, adaptando-se a diferentes dispositivos, seja desktop ou mobile, para garantir a melhor experiência em qualquer tamanho de tela.
 
 ## 🚀 Funcionalidades
 
