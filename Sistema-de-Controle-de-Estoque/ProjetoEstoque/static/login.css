@@ -1,200 +1,483 @@
-/* Resetando margens e padding padrão */
-* {
+/* ============================================================
+   LOGIN.CSS — Design System v2
+   Tema: Glassmorphism Navy · Animações orquestradas · UX refinado
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600&display=swap');
+
+/* ── Reset & Variáveis ──────────────────────────────────────── */
+*, *::before, *::after {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-/* Fundo suave com gradiente */
+:root {
+    --bg-1: #070b18;
+    --bg-2: #0d1528;
+    --bg-3: #0f2050;
+    --accent: #3b9eff;
+    --accent-glow: rgba(59, 158, 255, 0.35);
+    --accent-hover: #1a7de8;
+    --glass-bg: rgba(255, 255, 255, 0.045);
+    --glass-border: rgba(255, 255, 255, 0.10);
+    --glass-card: rgba(255, 255, 255, 0.96);
+    --text-primary: #f0f4ff;
+    --text-muted: #7a8aaa;
+    --input-border: #dde3f0;
+    --input-focus: #3b9eff;
+    --danger: #e74c3c;
+    --success: #2ecc71;
+    --radius-card: 20px;
+    --radius-input: 12px;
+    --shadow-card: 0 32px 64px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255,255,255,0.06);
+    --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-smooth: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ── Body & Background ──────────────────────────────────────── */
 body {
-    font-family: 'Poppins', sans-serif;
-    background: linear-gradient(to right, #1a1a2e, #16213e, #0f3460);
-    color: #fff;
+    font-family: 'Outfit', sans-serif;
+    background: var(--bg-1);
+    color: var(--text-primary);
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    height: 100vh;
+    min-height: 100vh;
     overflow: hidden;
-    padding-top: 60px; /* Deixando espaço para o header fixado */
-    padding-bottom: 60px; /* Deixando espaço para o footer fixado */
+    padding: 70px 1rem 70px;
+    position: relative;
 }
 
-/* Cabeçalho fixado */
+/* Fundo animado com malha de gradiente */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(ellipse 80% 60% at 20% 40%, rgba(59, 158, 255, 0.12) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 80% at 80% 20%, rgba(15, 32, 80, 0.8) 0%, transparent 70%),
+        linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 50%, var(--bg-3) 100%);
+    z-index: -2;
+    animation: bgPulse 8s ease-in-out infinite alternate;
+}
+
+/* Grade de pontos sutil */
+body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: radial-gradient(rgba(59, 158, 255, 0.08) 1px, transparent 1px);
+    background-size: 32px 32px;
+    z-index: -1;
+    animation: gridDrift 20s linear infinite;
+}
+
+@keyframes bgPulse {
+    from { opacity: 0.7; }
+    to   { opacity: 1; }
+}
+@keyframes gridDrift {
+    from { transform: translateY(0); }
+    to   { transform: translateY(32px); }
+}
+
+/* ── Header fixado ──────────────────────────────────────────── */
 .header {
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     text-align: center;
-    font-size: 1.5rem;
-    font-weight: bold;
-    padding: 0.8rem 0;
-    background-color: rgba(20, 20, 50, 0.95);
-    color: #f1f1f1;
-    text-shadow: 2px 2px 3px rgba(0, 0, 0, 0.5);
-    border-bottom: 2px solid #3498db;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    padding: 0;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(7, 11, 24, 0.85);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    color: var(--text-primary);
+    border-bottom: 1px solid rgba(59, 158, 255, 0.25);
     z-index: 1000;
+    animation: slideDown 0.6s var(--transition-smooth) both;
 }
 
-/* Seção de introdução */
+.header::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    animation: scanLine 3s ease-in-out infinite;
+}
+
+@keyframes slideDown {
+    from { transform: translateY(-100%); opacity: 0; }
+    to   { transform: translateY(0); opacity: 1; }
+}
+@keyframes scanLine {
+    0%, 100% { width: 80px; opacity: 0.6; }
+    50%       { width: 200px; opacity: 1; }
+}
+
+/* ── Intro ──────────────────────────────────────────────────── */
 .intro {
-    justify-content: center;
     text-align: center;
-    color: #fff;
-    padding: 20px;
-    max-width: 800px;
-    margin-bottom: 20px;
-    margin-top: 20px;
+    color: var(--text-primary);
+    padding: 0 20px 16px;
+    max-width: 520px;
+    animation: fadeUp 0.7s 0.1s var(--transition-smooth) both;
 }
 
 .intro-title {
-    font-size: 22px;
-    font-weight: bold;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, #fff 0%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 6px;
 }
 
 .intro-text {
-    font-size: 14px;
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    line-height: 1.6;
 }
 
-
-/* Login Container */
+/* ── Login Container ────────────────────────────────────────── */
 .login-container {
     display: flex;
-    justify-content: center;
-    align-items: center;
     flex-direction: column;
+    align-items: center;
     width: 100%;
-    max-width: 600px; /* Aumenta o tamanho do container */
-    margin-top: 20px;
+    max-width: 480px;
+    animation: fadeUp 0.7s 0.25s var(--transition-smooth) both;
 }
-.login-title{
-    color: black;
-}
-p{  margin-top: 20px;
-    text-align: center;
-    color:#0f3460; 
-}
-/* Cartão de Login */
+
+/* ── Login Card ─────────────────────────────────────────────── */
 .login-card {
-    background: #ffffff;
-    box-shadow: 0px 15px 30px rgba(0, 0, 0, 0.1);
-    border-radius: 15px;
-    padding: 30px;
-    width: 5%; /* Define um tamanho fixo maior */
-    min-width: 500px; /* Garante que não diminua abaixo disso */
-    height: 320px;
-    text-align: left;
+    background: var(--glass-card);
+    border-radius: var(--radius-card);
+    padding: 36px 40px 32px;
+    width: 100%;
+    box-shadow: var(--shadow-card);
+    position: relative;
+    overflow: hidden;
 }
 
+/* Faixa decorativa no topo do card */
+.login-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent 0%, var(--accent) 40%, #7ac8ff 60%, transparent 100%);
+}
 
-/* Formulário de Login */
+.login-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #1a2340;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.login-title::before {
+    content: '';
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    background: var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px rgba(59, 158, 255, 0.2);
+    animation: pulseDot 2s ease-in-out infinite;
+}
+
+@keyframes pulseDot {
+    0%, 100% { box-shadow: 0 0 0 3px rgba(59, 158, 255, 0.2); }
+    50%       { box-shadow: 0 0 0 6px rgba(59, 158, 255, 0.05); }
+}
+
+/* ── Form Groups (label flutuante) ──────────────────────────── */
 .form-group {
-    margin-bottom: 12px;
+    margin-bottom: 18px;
+    position: relative;
 }
 
 .form-label {
-    font-size: 12px;
-    color: #666;
-    margin-bottom: 5px;
     display: block;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #6b7a99;
+    margin-bottom: 6px;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    transition: color var(--transition-fast);
+}
+
+.form-group:focus-within .form-label {
+    color: var(--input-focus);
 }
 
 .form-input {
-    
-    border: 2px solid #ddd;
-    border-radius: 10px;
-    padding: 10px;
-    font-size: 14px;
     width: 100%;
-    transition: all 0.3s ease-in-out;
-}
-
-.form-input:focus {
-    border-color: #4e54c8;
-    box-shadow: 0 0 5px rgba(78, 84, 200, 0.5);
+    border: 1.5px solid var(--input-border);
+    border-radius: var(--radius-input);
+    padding: 11px 14px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.9rem;
+    color: #1a2340;
+    background: #f7f9ff;
+    transition:
+        border-color var(--transition-fast),
+        box-shadow var(--transition-fast),
+        background var(--transition-fast),
+        transform var(--transition-fast);
     outline: none;
 }
 
+.form-input:hover {
+    border-color: #b5c5e8;
+    background: #f0f4ff;
+}
+
+.form-input:focus {
+    border-color: var(--input-focus);
+    background: #fff;
+    box-shadow:
+        0 0 0 3px rgba(59, 158, 255, 0.15),
+        0 2px 8px rgba(59, 158, 255, 0.1);
+    transform: translateY(-1px);
+}
+
+/* ── Botão Submit ───────────────────────────────────────────── */
 .btn-submit {
-    background-color: #3498db;
+    position: relative;
+    width: 100%;
+    background: linear-gradient(135deg, var(--accent) 0%, #1a7de8 100%);
     color: #fff;
     border: none;
-    padding: 10px;
-    font-size: 14px;
-    border-radius: 10px;
+    padding: 12px 20px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    border-radius: var(--radius-input);
     cursor: pointer;
-    width: 100%;
-    transition: background-color 0.3s ease, transform 0.2s ease;
+    overflow: hidden;
+    transition:
+        box-shadow var(--transition-fast),
+        transform var(--transition-fast),
+        filter var(--transition-fast);
+    margin-top: 6px;
+}
+
+/* Shimmer no hover */
+.btn-submit::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,0.22) 50%, transparent 70%);
+    transform: translateX(-100%);
+    transition: transform 0.5s ease;
+}
+
+.btn-submit:hover::before {
+    transform: translateX(100%);
 }
 
 .btn-submit:hover {
-    background-color: #1f618d;
+    box-shadow: 0 8px 24px rgba(59, 158, 255, 0.4), 0 2px 8px rgba(0,0,0,0.15);
     transform: translateY(-2px);
+    filter: brightness(1.05);
 }
 
-/* Links */
+.btn-submit:active {
+    transform: translateY(0) scale(0.98);
+    box-shadow: 0 2px 8px rgba(59, 158, 255, 0.3);
+}
+
+/* ── Parágrafo de link ──────────────────────────────────────── */
+p {
+    margin-top: 16px;
+    text-align: center;
+    font-size: 0.82rem;
+    color: #6b7a99;
+}
+
+/* ── Links ──────────────────────────────────────────────────── */
 a {
-    color: #0f3460;
+    color: var(--accent);
     text-decoration: none;
+    font-weight: 500;
+    transition: color var(--transition-fast), text-decoration var(--transition-fast);
+    position: relative;
 }
 
-a:hover {
-    text-decoration: underline;
+a::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--accent);
+    transition: width var(--transition-smooth);
 }
 
-/* Mensagens de alerta */
+a:hover::after { width: 100%; }
+a:hover { color: var(--accent-hover); }
+
+/* ── Alertas ────────────────────────────────────────────────── */
 .login-alert {
-    border-radius: 8px;
-    font-size: 12px;
-    padding: 8px;
-    background-color: #e74c3c;
+    border-radius: 10px;
+    font-size: 0.8rem;
+    padding: 10px 14px;
+    background: linear-gradient(135deg, #e74c3c, #c0392b);
     color: white;
     text-align: center;
-    margin-bottom: 15px;
+    margin-bottom: 18px;
+    font-weight: 500;
+    box-shadow: 0 4px 12px rgba(231, 76, 60, 0.3);
+    animation: shakeIn 0.4s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    justify-content: center;
 }
 
-/* Seção de Características */
+.login-alert::before {
+    content: '⚠';
+    font-size: 0.9rem;
+}
+
+@keyframes shakeIn {
+    0%   { transform: translateX(-6px); opacity: 0; }
+    30%  { transform: translateX(4px); }
+    60%  { transform: translateX(-2px); }
+    100% { transform: translateX(0); opacity: 1; }
+}
+
+/* ── Features ───────────────────────────────────────────────── */
 .features {
     text-align: center;
-    color: #fff;
-    padding: 20px;
-    max-width: 800px;
-    background: rgba(20, 20, 50, 0.8);
-    border-radius: 10px;
-    box-shadow: 0px 15px 30px rgba(0, 0, 0, 0.1);
-    margin-top: 20px;
+    color: var(--text-primary);
+    padding: 20px 24px;
+    max-width: 480px;
+    width: 100%;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    margin-top: 16px;
+    animation: fadeUp 0.7s 0.4s var(--transition-smooth) both;
+    transition: border-color var(--transition-smooth), box-shadow var(--transition-smooth);
+}
+
+.features:hover {
+    border-color: rgba(59, 158, 255, 0.3);
+    box-shadow: 0 8px 32px rgba(59, 158, 255, 0.08);
 }
 
 .features-title {
-    font-size: 20px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.85rem;
     font-weight: 600;
-    margin-bottom: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 14px;
+    opacity: 0.9;
 }
 
 .features-list {
     list-style: none;
     padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
 }
 
 .feature-item {
-    font-size: 14px;
-    line-height: 1.6;
-    margin-bottom: 10px;
+    font-size: 0.82rem;
+    color: rgba(240, 244, 255, 0.75);
+    line-height: 1.5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    transition: background var(--transition-fast);
 }
 
-/* Rodapé fixado */
+.feature-item:hover {
+    background: rgba(59, 158, 255, 0.08);
+}
+
+.feature-item::before {
+    content: '✦';
+    color: var(--accent);
+    font-size: 0.6rem;
+    opacity: 0.8;
+    flex-shrink: 0;
+}
+
+/* ── Footer ─────────────────────────────────────────────────── */
 footer {
-    text-align: center;
-    padding: 1rem;
-    background-color: rgba(20, 20, 50, 0.95);
-    color: #f1f1f1;
     position: fixed;
     bottom: 0;
     left: 0;
-    height: 60px;
     width: 100%;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(7, 11, 24, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    border-top: 1px solid rgba(59, 158, 255, 0.15);
     z-index: 1000;
-    font-size: 0.9rem;
-    border-top: 2px solid #3498db;
+    animation: slideUp 0.6s 0.05s var(--transition-smooth) both;
+}
+
+/* ── Animações utilitárias ──────────────────────────────────── */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+    from { transform: translateY(100%); opacity: 0; }
+    to   { transform: translateY(0); opacity: 1; }
+}
+
+/* ── Responsividade ─────────────────────────────────────────── */
+@media (max-width: 520px) {
+    .login-card {
+        padding: 28px 22px 24px;
+        border-radius: 16px;
+    }
+    .intro-title { font-size: 1.3rem; }
 }
